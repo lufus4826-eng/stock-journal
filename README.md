@@ -124,4 +124,9 @@ streamlit run app.py
 
 ### หมายเหตุสำคัญและบทบาทผู้พัฒนา
 * **Synthetic Dataset Notice:** รายการซื้อขายใน [trades_input.csv](trades_input.csv) และ [stock_journal.db](stock_journal.db) เป็น **ข้อมูลจำลองเชิงสถิติ (`Synthetic Dataset`)** เพื่อความปลอดภัยของข้อมูลการเงินส่วนบุคคล โดยตัว `ETL Pipeline`, `Data Quality Gates`, `Unit Tests` และระบบ `GitHub Actions` ทั้งหมดทำงานจริง 100%
-* **บทบาทผู้พัฒนา:** ผมทำหน้าที่เป็น **System Architect & Logic Designer** ผู้ออกแบบสถาปัตยกรรมระบบ โครงสร้างฐานข้อมูล `SQLite` และตรรกะคณิตศาสตร์ทางการเงินทั้งหมดด้วยตัวเอง (ใช้ AI ช่วยงานด้าน Boilerplate Code และตรวจสอบ Edge Cases) จนมั่นใจว่าอธิบายและตรวจสอบความถูกต้องได้ทุกบรรทัด
+* **แนวทางการพัฒนา (AI-Assisted Development):** โปรเจกต์นี้ริเริ่มจากปัญหาจริงในการลงทุนส่วนตัว โดยผมทำหน้าที่กำหนดโจทย์ทางธุรกิจ (Problem Statement), ออกแบบความต้องการของระบบ (Requirements), กำกับและตรวจสอบแผนการออกแบบร่วมกับ AI รวมถึงตรวจสอบความถูกต้องของตรรกะการวิเคราะห์และนำข้อมูลมาตีความเชิงธุรกิจ
+
+### ข้อจำกัดที่ทราบและแผนพัฒนาต่อ (Known Limitations & Roadmap)
+* **การรองรับคำสั่งขาย (`SELL`):** ชุดข้อมูลจำลองปัจจุบันเป็นรายการซื้อ (`BUY`) ล้วน ในเวอร์ชันถัดไปจะปรับตรรกะ `SELL` ให้หักต้นทุนตามหลัก `Cost Basis` (Weighted Average / FIFO) และปรับพอร์ตเงาแบบถอนตามสัดส่วน (`Proportional Withdrawal`)
+* **การจัดเก็บข้อมูลระดับ Production:** ปัจจุบันใช้ `SQLite` ร่วมกับ `GitHub Actions` เพื่อให้รันอัตโนมัติได้ฟรี หากขยายสู่การใช้งานจริงแบบถาวรหรือหลายผู้ใช้ จะย้ายไปใช้ Cloud Database (`PostgreSQL`) พร้อมจัดการรหัสผ่านผ่าน `st.secrets` / `GitHub Secrets` และทำ `Read-Only Mode` สำหรับหน้าเว็บสาธารณะ
+* **การยกระดับ Data Quality & Time-Series:** เพิ่มการตรวจความครบถ้วน (`Completeness`) และความสดใหม่ (`Freshness`) ใน `data_quality.py` รวมถึงถอด `.bfill()` ออกเพื่อลดความเสี่ยง `Look-Ahead Bias` ในกรณีหุ้น IPO ใหม่
